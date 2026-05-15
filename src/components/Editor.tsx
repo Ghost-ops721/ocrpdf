@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Save, Download, X, FileType, CheckCircle2 } from 'lucide-react';
+import { Save, Download, X, CheckCircle2 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import { motion } from 'framer-motion';
 import type { ScannedDoc } from '../types';

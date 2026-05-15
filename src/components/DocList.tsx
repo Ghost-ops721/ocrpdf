@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, Calendar, Trash2, Edit3, Search, Plus, Filter } from 'lucide-react';
+import { FileText, Calendar, Trash2, Edit3, Search, Plus } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { ScannedDoc } from '../types';
 

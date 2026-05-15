@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { createWorker } from 'tesseract.js';
-import { Camera, Upload, X, Loader2, Image as ImageIcon } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Upload, X, Loader2, Image as ImageIcon } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 interface ScannerProps {
   onComplete: (content: string, image: string) => void;

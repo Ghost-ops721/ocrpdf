@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Plus, Folder, Settings, Search, FileText } from 'lucide-react';
+import { useState, useEffect } from 'react';
+
 import Scanner from './components/Scanner';
 import Editor from './components/Editor';
 import DocList from './components/DocList';

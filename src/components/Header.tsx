@@ -1,5 +1,5 @@
 import React from 'react';
-import { Scan, List, LayoutGrid, Zap } from 'lucide-react';
+import { Scan, LayoutGrid, Zap } from 'lucide-react';
 
 interface HeaderProps {
   view: string;
