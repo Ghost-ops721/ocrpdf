@@ -26,13 +26,62 @@ const Scanner: React.FC<ScannerProps> = ({ onComplete, onCancel }) => {
     }
   };
 
+  const preprocessImage = (imageSrc: string): Promise<string> => {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(imageSrc);
+          return;
+        }
+
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imageData.data;
+
+        // Apply grayscale and increase contrast
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          
+          // Grayscale (Luminosity method)
+          let gray = 0.299 * r + 0.587 * g + 0.114 * b;
+          
+          // Simple Contrast enhancement
+          // If it's bright, make it brighter. If it's dark, make it darker.
+          const factor = 1.5; // Contrast factor
+          gray = factor * (gray - 128) + 128;
+          
+          // Clamp values
+          gray = Math.max(0, Math.min(255, gray));
+          
+          data[i] = data[i + 1] = data[i + 2] = gray;
+        }
+
+        ctx.putImageData(imageData, 0, 0);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      img.src = imageSrc;
+    });
+  };
+
   const processOCR = async () => {
     if (!image) return;
 
     setIsProcessing(true);
-    setStatus('Initializing OCR engine...');
+    setStatus('Optimizing image for OCR...');
     
     try {
+      // Step 1: Preprocess the image
+      const processedImage = await preprocessImage(image);
+      
+      setStatus('Initializing OCR engine...');
       const worker = await createWorker('eng', 1, {
         logger: m => {
           if (m.status === 'recognizing text') {
@@ -43,7 +92,7 @@ const Scanner: React.FC<ScannerProps> = ({ onComplete, onCancel }) => {
       });
 
       setStatus('Reading text...');
-      const { data: { text } } = await worker.recognize(image);
+      const { data: { text } } = await worker.recognize(processedImage);
       await worker.terminate();
       
       onComplete(text, image);
